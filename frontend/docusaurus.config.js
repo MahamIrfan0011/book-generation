@@ -20,7 +20,7 @@ const config = {
   },
 
   // Set the production url of your site here
-  url: 'https://your-organization.github.io', // Placeholder, update for GitHub Pages deployment
+  url: 'https://vercel.com/mahamirfan0011s-projects', // Placeholder, update for GitHub Pages deployment
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/', // Changed for local development
