@@ -1,0 +1,53 @@
+openapi: 3.0.0
+info:
+  title: "AI Textbook RAG API"
+  description: "API for the AI-Native Textbook's Retrieval-Augmented Generation (RAG) chatbot."
+  version: "1.0.0"
+
+paths:
+  /chat:
+    post:
+      summary: "Get an answer from the RAG chatbot"
+      operationId: "chat_with_rag"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatQuery"
+      responses:
+        "200":
+          description: "Successful response"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatResponse"
+
+components:
+  schemas:
+    ChatQuery:
+      type: "object"
+      required:
+        - query
+      properties:
+        query:
+          type: "string"
+          description: "The user's question."
+          example: "What is ROS 2?"
+        context:
+          type: "string"
+          description: "Optional selected text from the frontend to provide context."
+          example: "The Robot Operating System (ROS) is a set of software libraries and tools..."
+
+    ChatResponse:
+      type: "object"
+      properties:
+        answer:
+          type: "string"
+          description: "The generated answer from the RAG pipeline."
+        sources:
+          type: "array"
+          items:
+            type: "string"
+          description: "A list of source identifiers used to generate the answer."
+          example: ["docs/03-ros-2-fundamentals.md"]

@@ -1,0 +1,37 @@
+# This file defines the services for your Render Blueprint.
+# Learn more about Render Blueprints: https://render.com/docs/blueprints
+
+services:
+  # A Web Service for the FastAPI backend
+  - type: web
+    name: ai-textbook-rag-api
+    env: python
+    region: oregon # Choose a region close to your users
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn src.main:app --host 0.0.0.0 --port $PORT"
+    healthCheckPath: "/"
+    # Environment variables
+    envVars:
+      - key: QDRANT_HOST
+        value: # Set your Qdrant host here, e.g., 'https://<your_qdrant_url>'
+      - key: QDRANT_API_KEY
+        value: # Set your Qdrant API key here
+      - key: SENTENCE_TRANSFORMER_MODEL
+        value: "all-MiniLM-L6-v2" # Or your chosen model
+
+  # A Cron Job to run the ingestion script periodically (optional, or run manually)
+  # This can be configured to run nightly or on demand
+  - type: cron
+    name: ingest-textbook-content
+    env: python
+    region: oregon
+    schedule: "0 0 * * *" # Runs once a day at midnight UTC
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python src/scripts/ingest.py"
+    envVars:
+      - key: QDRANT_HOST
+        value: # Set your Qdrant host here
+      - key: QDRANT_API_KEY
+        value: # Set your Qdrant API key here
+      - key: SENTENCE_TRANSFORMER_MODEL
+        value: "all-MiniLM-L6-v2"
